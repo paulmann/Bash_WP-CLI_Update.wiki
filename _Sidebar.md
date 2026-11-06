@@ -19,6 +19,7 @@
 
 - [07 · Troubleshooting](07-Troubleshooting)
 - [08 · Development](08-Development)
+- [09 · Security CVE 2026 119977](09-Security-CVE-2026-119977)
 
 ### Links
 
