@@ -47,7 +47,7 @@ completion script needs and does not list itself.
 | `-U, --url URL` | pass `--url` to every call (multisite); otherwise derived from `wp-config.php` |
 | `--no-url-detect` | never derive `--url` |
 
-`-j N` is a batch barrier, not a continuous pool: bash 4.2 has no `wait -n`, so the next
+`-j N` is a batch barrier, not a continuous pool: the next
 batch starts when the slowest site of the current one finishes. Per-site output and log
 lines are replayed in site order at the barrier, so `tail -f` looks stalled until it lands.
 
@@ -99,7 +99,7 @@ imports, then runs `wp db check` and reports the result.
 |---|---|
 | `--hold-plugins LIST` | a pin: these plugins are never updated, and the log says so |
 | `--hold-themes LIST` | the same for themes |
-| `--exclude-plugins LIST` (`-e`) | leave them out of `--plugins` / `--full`; implies enumeration, matching is case-insensitive on slug or display name, never a pattern |
+| `--exclude-plugins LIST` (`-e`) | leave them out of `--plugins` / `--full`; implies enumeration, matching is case-insensitive and whitespace-insensitive on the slug (WP-CLI's `name`) or the display name (`title`), never a pattern |
 | `--exclude-themes LIST` | leave them out of `--themes` / `--full` |
 | `--only-active` | update only active plugins that have an update available |
 
